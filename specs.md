@@ -9,12 +9,12 @@ instruction;
 [triangle: width=10, height=20, positionX=10 positionY=10, color=blue;]
 [rectangle: width=10, height=20, positionX=10 positionY=10, color=#FF00FF;]
 ```
-Implicit positionX : 0
-Implicit positionY : 0
-Implicit color : black
-Implicit radius : 1
-Implicit width : 1
-Implicit height : 1
+- Implicit positionX : 0
+- Implicit positionY : 0
+- Implicit color : black
+- Implicit radius : 1
+- Implicit width : 1
+- Implicit height : 1
 
 # Sementic
 
@@ -23,12 +23,17 @@ Implicit height : 1
 - integer
 - string
 - shape
-- point
 ```
 boolean $my_bool = true;
 integer $your_int = 42;
 string $our_string = "asdasdaa";
-shape $their_circle = [circle: radius=10, position=(3, 4), color=red];
+shape $their_circle = [circle: radius=10, positionX=3, positionY=4, color=red];
+```
+
+# Draw
+```
+@ $shape
+@ [circle: radius=10, positionX=10 positionY=10, color=red;]
 ```
 
 # Structures

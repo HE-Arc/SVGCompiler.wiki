@@ -1,5 +1,27 @@
 # Lexems
-- linebreak = ";"
-- shape = "[shape]"
-- shapeTypeArgs = ":"
-- shapeArgsValue = "(arg)=(integer)"
+- linebreak : ";"
+- shape : "[shape]"
+- shapeTypeArgs : ":"
+- shapeArgsValue : "arg=integer"
+- keywords
+    - Variables types
+        - boolean
+        - integer
+        - string
+        - shape
+    - Structure
+        - if
+        - while
+        - for
+    - Shape
+        - radius
+        - width
+        - height
+        - positionX
+        - positionY
+        - color
+- special character
+    - { block }
+    - [ shape declaration ]
+    - variable : affectation
+    - variable : $name
