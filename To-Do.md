@@ -1,1 +1,2 @@
 - Pas besoin de faire l'analyse sémantique en construisant l'AST, p. ex des trucs du genre `$b=3<4;` on gèrera dans l'analyse sémantique, et pour construire l'AST le `3<4` sera comme "expression"
+- Faut pas trop compliquer l'analyse syntaxique en ajoutant pleins de règles, on gérera l'aiguillage dans la partie AST
