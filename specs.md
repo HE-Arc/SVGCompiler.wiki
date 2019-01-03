@@ -21,12 +21,10 @@ instruction;
 ## Type de variables
 - boolean
 - integer
-- string
 - shape
 ```
 boolean $my_bool = true;
 integer $your_int = 42;
-string $our_string = "asdasdaa";
 shape $their_circle = [circle: radius=10, positionX=3, positionY=4, color=red];
 ```
 
