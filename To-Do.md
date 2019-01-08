@@ -12,7 +12,8 @@
 - [x] if
 - [ ] elseif -> idée d'implem : IfNode Recursives en cascade (pas urgent)
 - [ ] for -> idée d'implem : LoopNode (pas urgent)
-- [x] modulo
+- [x] modulo binary operator
+- [x] random binary operator
 
 # Sementique
 - [x] Vérification des attributs des shapes
@@ -27,3 +28,6 @@
 # Interpretor
 - [x] Classes pour les formes SVG
 - [x] Parcourir l'arbre cousu et générer le fichier SVG
+
+# Rapport
+- [] Liste des potentielles amélioration et bref analyse de comment on aurait fait + c'est facile de faire un for à partir du while vu notre structure (pareil pour le elseif, operation affectation genre +=),
