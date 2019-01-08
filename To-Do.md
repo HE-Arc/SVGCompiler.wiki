@@ -31,3 +31,7 @@
 
 # Rapport
 - [] Liste des potentielles amélioration et bref analyse de comment on aurait fait + c'est facile de faire un for à partir du while vu notre structure (pareil pour le elseif, operation affectation genre +=),
+
+# Code
+-  l'erreur si on mets color=true pour un attribut est géré à l'arrache mais bon (erreur par défaut de yacc, on ne vérifie pas vraiment le type d'une couleur)
+- de plus à cause des commentaires le numéro de l'erreur diminie pour chaque commentaire (si on a n commentaires dans le fichier tous les numéros de lignes seront à n lignes plus petites)
