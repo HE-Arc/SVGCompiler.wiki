@@ -1,7 +1,7 @@
 ---
 documentclass: "report"
-title: "Rapport - SVGCompiler - Projet Compilateur"
 papersize: "a4"
+title: "Rapport - SVGCompiler - Projet Compilateur"
 institute: "Haute École Arc"
 author: "Sergiy Goloviatinski / Raphaël Margueron"
 date: "Haute École Arc, le 13 janvier 2019"
@@ -12,32 +12,31 @@ toc: toc
 ---
 
 # Introduction
-Le but de notre projet a été de développer un compilateur qui transforme du code source créer à partir d'un code source semblable au PHP créer des images vectorielles au format SVG.
+Le but de notre projet a été de développer un compilateur qui permet de générer des images vectorielles SVG à partir d'un code source semblable au PHP.
 
-<!-- Le but de ce projet était de générer des fichiers svg de façon dynamique à partir d'un langage source personnalisé -->
+Pour cela nous avons utilisé le langage Python. Avec le module PLY.
 
-# Fonctionnement
 
-# Langages sources et objet choisis
+# Analyse Lexicale - Langage source: personnalisé
 
-## Langage source: personnalisé
+# Analyse Semantique
 
 Pour l'analyse lexicale nous avons discerné quatre types de lexèmes : les mots réservés (Keyword), les symboles du langage, les noms de variables et les nombres.
 
-### Caractères ignorés
+## Caractères ignorés
 
 
-### Line break
+## Line break
 ```
 instruction;
 ```
 
-### Mot réservés
+## Mot réservés
 Les mots réservés sont tous les
 
-### Variables
+## Variables
 
-#### Type entier
+### Type entier
 - boolean
 - integer
 - shape
@@ -46,14 +45,16 @@ boolean $my_bool = true;
 integer $your_int = 42;
 shape $their_circle = [circle: radius=10, positionX=3, positionY=4, color=red];
 ```
-#### Type Boolean
 
-#### Nom des variables
+### Type Boolean
 
-#### Constantes
+### Nom des variables
+
+
+### Constantes
 Nous utilisé une règle simple qui permet d’identifié tous les nombres entiers, pour simplifier le traitement en python, nous avons casté la valeur
 
-### Shapes
+## Shapes
 ```
 [circle: radius=10, positionX=10 positionY=10, color=red;]
 [triangle: width=10, height=20, positionX=10 positionY=10, color=blue;]
@@ -66,14 +67,14 @@ Nous utilisé une règle simple qui permet d’identifié tous les nombres entie
 - Implicit width : 1
 - Implicit height : 1
 
-### Draw
+## Draw
 ```
 @ $shape
 @ [circle: radius=10, positionX=10 positionY=10, color=red;]
 ```
 
-### Structures
-#### If
+## Structures
+### If
 ```
 if (cond)
 {
@@ -89,7 +90,7 @@ else
 }
 ```
 
-#### While
+### While
 ```
 init;
 while (cond)
@@ -99,38 +100,49 @@ while (cond)
 }
 ```
 
-### Comments
+## Comments
 ```
 // comment
 ```
 
-# Analyse grammaticale
+# Analyse Syntaxique
 
 ## Génération de l'arbre (AST)
+
+## Vérification du sens
 
 ### Création des noeuds
 
 ### Vérification sémantique
 
-# Langage objet: SVG (un document entier est généré)
+# Partie Arriere - Langage objet: SVG (un document entier est généré)
+
+Dans cette partie nous nous chargeons de généré le code SVG.
+
+Le code source de cette partie est présent dans le fichier *synthese*.
+
+Nous n'effectuons pas :
+- Optimisation de l’AST, car nous n'avons pas le compétence nécessaire ni le temps à disposition pour faire ce genre d'opération
+- Optimisation du code généré, car il n'y a pas d'optimisation facile à faire avec le format SVG
+
+## Parcours de l'arbre
+<!-- todo -->
+
+
+## Balises utilisé
+Pour les cercles la balise *circle* est utilisé.
+
+Pour les rectangles la balise *rect* est utilisé
+
+Pour les triangles nous utilisons la balise *polygon*, se seront uniquement des triangles isocele qui pointe vers le haut.
+
+## Exemple de code généré
+Voici un exemple de formes générée.
 ```html
 <svg xmlns="http://www.w3.org/2000/svg">
-    <circle cx="15" cy="15" r="5" fill="#ff0000" />
-    <polygon points="15 20, 20 20, 17.5 15" fill="#0000ff"/>
     <circle cx="30" cy="30" r="10" fill="#ff0000" />
     <rect width="10" height="10" x="30" y="30" fill="#00ff00" />
-    <circle cx="60" cy="60" r="20" fill="#ff0000" />
-    <polygon points="60 80, 80 80, 70.0 60" fill="#0000ff"/>
-    <circle cx="120" cy="120" r="40" fill="#ff0000" />
-    <rect width="40" height="40" x="120" y="120" fill="#00ff00" />
-    <circle cx="240" cy="240" r="80" fill="#ff0000" />
-    <polygon points="240 320, 320 320, 280.0 240" fill="#0000ff"/>
-    <circle cx="480" cy="480" r="160" fill="#ff0000" />
-    <rect width="160" height="160" x="480" y="480" fill="#00ff00" />
-    <circle cx="960" cy="960" r="320" fill="#ff0000" />
-    <polygon points="960 1280, 1280 1280, 1120.0 960" fill="#0000ff"/>
-    <circle cx="1920" cy="1920" r="640" fill="#ff0000" />
-    <rect width="640" height="640" x="1920" y="1920" fill="#00ff00" />
+    <polygon points="15 20, 20 20, 17.5 15" fill="#0000ff"/>
 </svg>
 ```
 
