@@ -15,15 +15,27 @@ toc: toc
 Le but de notre projet a été de développer un compilateur qui permet de générer des images vectorielles SVG à partir d'un code source semblable au PHP.
 
 Pour cela nous avons utilisé le langage Python. Avec le module PLY.
+<!-- todo -->
 
+# Analyse Lexicale
 
-# Analyse Lexicale - Langage source: personnalisé
+L'analyse lexicale nous permet d'identifier tous les lexèmes qui nous serrons nécessaire à création de l'arbre syntaxique.
 
+Pour l'analyse lexicale nous avons discerné quatre types de lexèmes : les mots réservés (Keyword), les symboles du langage, les noms de variables et les constantes.
 
+Les mots réservés sont sous la forme d'un tuple qui sont détecté avec la règle KEYWORD et pour chaque un de ces mots
+
+Les symboles du langage sont sous la forme d'une simple expression régulières. Ils correspondent aux opérateurs (unaire ou binaire), affectations, séparateur etc...
+
+Les nom des variables sont tous les mots alphanumérique préfixé d'un dollar ($), cela nous permet de les différenciers des mot réservés.
+
+Les chaîne de caractère de constantes numériques sont converti en entier avec une fonction de lex.
+
+Nous utilisons également une fonction de lex pour compter les numéros de ligne, (utilisé lors de l'affichage d'erreurs)
 
 # Analyse Semantique
 
-Pour l'analyse lexicale nous avons discerné quatre types de lexèmes : les mots réservés (Keyword), les symboles du langage, les noms de variables et les nombres.
+<!-- todo -->
 
 ## Fin d'instruction
 
@@ -88,6 +100,7 @@ Nous pouvons utilisé trois types de contantes. Les nombre entier, les boolean (
 Pour les nombres il sont automatiquement converti en entier python lors de l'analyse lexicale. Les couleur par code hexadécimale sont détecté dans l'analyse lexicale mais gardé tel quel. Mais pour les couleurs par nom et les booleans, dans l'analyse sementique nous avons fait une règle par couleur/bool.
 
 Les couleurs détecté et leur code correspondant sont les suivantes :
+
 - red : #ff0000;
 - green : #00ff00;
 - blue : #0000ff;
@@ -96,6 +109,7 @@ Les couleurs détecté et leur code correspondant sont les suivantes :
 - white : #ffffff;
 
 Et pous les boolean :
+
 - true : True (true python)
 - false : False (false python)
 
@@ -103,9 +117,11 @@ Et pous les boolean :
 
 Pour déclarer une forme il suffi de mettre sa déclaration entre crochets ([/]).
 Le premier mot designe le type de forme parmis :
+
 - cercle : circle
 - triangle : triangle
 - rectrangle : retangle
+
 Suivit du caractère deux-points (:) suivit d'une liste d'attributs.
 
 ```
@@ -146,7 +162,7 @@ Pour dessiner une forme dans l'image courante, il est possible d'utiliser l'opé
 
 ## Structures
 
-Afin de pouvoir générer des images avec des critères plus poussé nous avons implémenté le *if* et la *while*
+Afin de pouvoir générer beaucoup des images avec peu d'instructions nous avons implémenté le *if* et la *while*.
 
 ### If
 ```
@@ -170,7 +186,11 @@ while (cond)
 }
 ```
 
+<!-- todo -->
+
 # Analyse Syntaxique
+
+Chaque noeuds de l'arbre syntaxique est décrit dans le fichier *./nodes.py*
 
 ## Génération de l'arbre (AST)
 
@@ -178,23 +198,23 @@ Quand nous créeons un noeud pour l'arbre nous lui passons ces enfants. Ceci va 
 
 ## Vérification du sens
 
-Il nous possible de vérifier si les enfants passé au constructeur de chaque ont un sens à avoir ce parent.
+Il nous possible de vérifier si les enfants passé au constructeur de chaque ont un sens à avoir ce parent. Si le parant ne deverai pas contenir ces enfants une erreur de compilation est signalé à l'utilisateur et le programme de compilation se stop.
 
+# Partie Arriere
 
-
-# Partie Arriere - Langage objet: SVG (un document entier est généré)
+Le langage objet est SVG (un document entier est généré).
 
 Dans cette partie nous nous chargeons de généré le code SVG.
 
-Le code source de cette partie est présent dans le fichier *synthese*.
+Le code source de cette partie est présent dans le fichier *./synthese.py*.
 
 Nous n'effectuons pas :
 - Optimisation de l’AST, car nous n'avons pas le compétence nécessaire ni le temps à disposition pour faire ce genre d'opération
 - Optimisation du code généré, car il n'y a pas d'optimisation facile à faire avec le format SVG
 
 ## Parcours de l'arbre
-<!-- todo -->
 
+Nous parcourons l'arbre de manière itératives fonction du type du noeuds on effectue un traitement python pour pouvoir générer une liste de formes.
 
 ## Balises utilisé
 Pour les cercles la balise *circle* est utilisé.
@@ -214,14 +234,97 @@ Voici un exemple de formes générée.
 ```
 
 # Analyse d'exemples
+
+<!-- todo -->
+
 ## Exemples fonctionnels
+
+<!-- todo -->
+
 ## Exemples non-fonctionnels
 
+<!-- todo -->
 
 # Problèmes rencontré
-Nous avons eu pas mal de difficulté avec
-[](https://stackoverflow.com/a/29595453/9263555)
+Nous avons eu pas mal de difficulté le faite d'ignorer plusieurs expressions régulières différentes, ce poste sur StackOverflow nous a bien aidé : [https://stackoverflow.com/a/29595453/9263555](https://stackoverflow.com/a/29595453/9263555)
 
 # Amélioration possibles
 
+Deux structures serai facilement ajoutable en modifiant uniquement le parseur pour représenté avec les noeuds actuelles de l'AST.
+
+## Else If
+
+Il serai asssez facile d'ajouter le *else if*, car avec notre structure actuelle. Il suffirai de considérer le *else if* comme un *if* qui serait situé dans le *else* de la première condition.
+
+Et effectuer ceci de manière récursive, permetterai d'avoir plusieurs else if à la suite.
+
+```c
+//Detecté comme ceci
+if(cond1)
+{
+    instruction1;
+}
+else if(cond2)
+{
+    instruction2;
+}
+else if(cond3)
+{
+    instruction3;
+}
+else
+{
+    instruction4;
+}
+```
+
+```c
+// Représenté dans l'arbre comme ceci
+if(cond1)
+{
+    instruction1;
+}
+else
+{
+    if(cond2)
+    {
+        instruction2;
+    }
+    else
+    {
+       if(cond3)
+       {
+           instruction3;
+       }
+       else
+       {
+           instruction4;
+       }
+    }
+}
+```
+
+## For
+
+Pour la boucle *for* il suffirai de considérer la première partie comme étant l'instruction d'initialisation donc avant d'entrer dans la boucle. La seconde partie étant la condiction d'arrête et la dernière l'instruction à effectuer à la fin de chaque boucle.
+
+```c
+for(integer $i = 0; i < 10; $i = $i + 1)
+{
+    instruction1;
+}
+```
+
+```c
+{ // la création d'un bloc spécial comme pour le shorthand déclaration-affectation sera nécessaire.
+    integer $i = 0
+    while(i < 10)
+    {
+        instruction1;
+        $i = $i + 1
+    }
+}
+```
+
 # Conclusion
+<!-- todo -->
