@@ -394,11 +394,13 @@ Voici un exemple de formes générées.
 
 ## Exemples fonctionnels
 
-Voir commentaires du fichier `exemples/all_instructions.phvg`
+Voir fichier `exemples/all_instructions.phvg`
+
+On y montre les possibilités offertes par notre langage et 3 exemples de documents pouvant être généré.
 
 ## Exemples non-fonctionnels
 
-Voir commentaires du fichier `exemples/errors.phvg`
+Voir fichier `exemples/errors.phvg`
 
 # Problèmes rencontrés
 Nous avons eu pas mal de difficultés le fait d'ignorer plusieurs expressions régulières différentes, ce post sur StackOverflow nous a bien aidé : [https://stackoverflow.com/a/29595453/9263555](https://stackoverflow.com/a/29595453/9263555)

@@ -15,7 +15,7 @@ toc: toc
 - python 3.6
 - pip
 - bibliothèques externes:
-    - ply version 3.11
+    - ply 3.11
     - pydot 1.4.1
 - un navigateur pour visualiser les documents SVG
 
