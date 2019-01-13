@@ -15,11 +15,12 @@ toc: toc
 - python 3.6
 - bibliothèques externes:
     - ply version 3.11
+    - pydot 1.4.1
 - un navigateur pour visualiser les documents SVG
 
 # Comment installer SVGCompiler ?
 1. `git clone https://github.com/HE-Arc/SVGCompiler.git` ou extraire l'archive contenant le code source
-2. `pip install ply`
+2. depuis la racine du code source: `pip install -r requirements.txt`
 
 # Comment utiliser SVGCompiler ?
 1. Créer un fichier source contenant du code de notre langage ou utiliser le fichier d'exemple fournis (`exemples/all_instructions.phvg`)
