@@ -15,18 +15,19 @@ toc: toc
 
 Le but de notre projet a été de développer un compilateur qui permet de générer des images vectorielles SVG à partir d'un code source inventé par nos soins semblable au PHP.
 
-Pour cela nous avons utilisé le langage Python, avec le module PLY et classe AST fourni dans le cours.
+Grâce aux structures de contrôle de notre langage et l'utilisation de variables pour les attributs des formes, il est possible de générer des documents SVG complexes avec beaucoup d'éléments en peu de lignes de code.
 
-
+Pour coder notre compilateur nous avons utilisé le langage Python, avec le module PLY et classe AST fourni dans le cours.
 
 # Description de notre langage
 
 ## Fin d'instruction
 
 Pour chaque fin d'instruction nous avons ajouté le caractère point-virgule pour avoir la possibilité de mettre deux instructions sur la même ligne.
-
+```
     instruction;
     instruction1; instruction2;
+```
 
 ## Caractères ignorés
 
@@ -181,7 +182,7 @@ Nous avons 3 set d'opérations binaires : Entier/Entier vers Entier, Entier/Enti
 |Et logique|&&|and|boolean|boolean|boolean|
 |Ou logique|\|\||or|boolean|boolean|boolean|
 
-## Structures
+## Structures de contrôle
 
 Afin de pouvoir générer beaucoup d'images avec peu d'instructions nous avons implémenté le *if* et le *while*.
 
@@ -339,7 +340,9 @@ Nous avons eu pas mal de difficultés le fait d'ignorer plusieurs expressions r�
 
 Comme amélioration possible on pourrait implémenter les raccourcis du style "`$x_=y;`" (avec "`_`" remplacé par n'importe quel opérateur binaire comme p. ex "`+`"), pour cela on devrait ajouter un lexeme par opérateur binaire (`+=`, `-=` etc.) et une règle dans le parseur par opérateur. Ensuite on pourrait réutiliser les nodes déjà existants dans notre AST.
 
-De plus, deux structures seraient facilement ajoutable en modifiant uniquement le parseur pour représenter les noeuds actuels de l'AST
+Des formes SVG supplémentaires peuvent aussi être facilement ajoutés pour être pris en compte par notre compilateur.
+
+De plus, deux structures seraient facilement ajoutable en modifiant uniquement le parseur pour représenter les noeuds actuels de l'AST.
 
 ## Else If
 
