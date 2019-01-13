@@ -1,4 +1,4 @@
 # Home
-- [Specs](specs)
-- [Lexemes](lexemes)
-- [Syntax](syntax)
+- [Spécifications](specs)
+- [Rapport](report/report)
+- [Guide utilisateur](userguide/userguide)
