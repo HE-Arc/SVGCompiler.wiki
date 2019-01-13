@@ -15,7 +15,9 @@ toc: toc
 
 Le but de notre projet a été de développer un compilateur qui permet de générer des images vectorielles SVG à partir d'un code source inventé par nos soins semblable au PHP.
 
-Pour cela nous avons utilisé le langage Python. Avec le module PLY.
+Pour cela nous avons utilisé le langage Python, avec le module PLY et classe AST fourni dans le cours.
+
+
 
 # Description de notre langage
 
@@ -48,6 +50,8 @@ Pour les variables nous avons différencié deux types d'instructions: leur déc
 ### Nom des variables
 
 Nous avons choisi pour plus facilement différencier les variables des autres constantes d'ajouter un dollar (`$`) qui doit être préfixé pour chaque nom de variable.
+
+Le nom d'une variable n'a le droit de contenir que des caractères alphanumériques.
 
 ### Déclaration Boolean / Integer / Shape
 
@@ -251,7 +255,7 @@ Il nous est possible de vérifier si les enfants passés au constructeur de chaq
 
 L'analyse sémantique permet de s'assurer que les instructions ont un sens, cette partie se fait dans le fichier `nodes.py` lors de la construction des noeuds de l'AST.
 
-Tous les cas d'erreurs sémantique qu'on gère sont répertoriés dans le fichier `exememples/errors.phvg`
+Tous les cas d'erreurs sémantique qu'on gère sont répertoriés dans le fichier `exemples/errors.phvg`
 
 Règles sémantiques qu'on vérifie et exceptions associés:
 
@@ -326,12 +330,16 @@ On y montre les possibilités offertes par notre langage et 3 exemples de docume
 
 Voir fichier `exemples/errors.phvg`
 
+On y montre les erreurs qui ne passent pas l'analyse sémantique, essayer de compiler ce fichier affiche une exception pour chaque erreur et la ligne du fichier source où se trouve l'erreur.
+
 # Problèmes rencontrés
 Nous avons eu pas mal de difficultés le fait d'ignorer plusieurs expressions régulières différentes, ce post sur StackOverflow nous a bien aidé : [https://stackoverflow.com/a/29595453/9263555](https://stackoverflow.com/a/29595453/9263555)
 
 # Amélioration possibles
 
-Deux structures seraient facilement ajoutable en modifiant uniquement le parseur pour représenter les noeuds actuels de l'AST
+Comme amélioration possible on pourrait implémenter les raccourcis du style "`$x_=y;`" (avec "`_`" remplacé par n'importe quel opérateur binaire comme p. ex "`+`"), pour cela on devrait ajouter un lexeme par opérateur binaire (`+=`, `-=` etc.) et une règle dans le parseur par opérateur. Ensuite on pourrait réutiliser les nodes déjà existants dans notre AST.
+
+De plus, deux structures seraient facilement ajoutable en modifiant uniquement le parseur pour représenter les noeuds actuels de l'AST
 
 ## Else If
 
@@ -409,4 +417,8 @@ for(integer $i = 0; i < 10; $i = $i + 1)
 
 # Conclusion
 
-<!-- todo -->
+Nous sommes parvenus à implémenter toutes les fonctionnalités importantes qu'on avait prévu au début du projet, et si on avait plus de temps à disposition on aurait pu facilement implémenter les fonctionnalités décrites dans le chapitre "Améliorations possibles".
+
+Ce projet nous a permis d'apprendre et comprendre par la pratique les différents éléments vu en cours.
+
+De plus, ce projet nous a sensibilisé aux difficultés que représente la conception et implémentation d'un compilateur et on se rends maintenant compte à quel point cette tâche n'est pas triviale.
