@@ -13,6 +13,7 @@ toc: toc
 
 # Pre-requis
 - python 3.6
+- pip
 - bibliothèques externes:
     - ply version 3.11
     - pydot 1.4.1
